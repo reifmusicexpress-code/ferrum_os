@@ -2,6 +2,45 @@
 
 This document captures the methodology, reasoning, and outcomes for significant actions taken during development. It serves as a historical record for future developers and AI agents to understand the context behind decisions.
 
+## Task Record: W1-08
+
+**Task ID:** W1-08
+**Type:** Visual / Code
+**Date:** 2026-08-29
+**Agent:** Jules-Fork-A
+
+### SCOPE DECLARED
+- **Files/Directories:** `apps/web/app/landintel/page.tsx`, `docs/ACTIVITY_LOG.md`, `docs/AGENT_BOARD.md`, `docs/WAVE_QUEUE.md`, `METHOD_LOG.md`
+- **Domains/Network:** `localhost:3001`
+- **Tools/Commands:** git, npm, node
+- **Forbidden Operations:** edits to `apps/web/app/boq-pro/*`, `package.json`, `pnpm-lock.yaml`, `.next/**`, `git add .`, `git commit -a/-am`
+
+### RESEARCH
+Investigated `apps/web/app/landintel/page.tsx` for visual hierarchy and styling alignment. Found opportunities to enhance input focus rings (`focus:ring-2 focus:ring-blue-500`), container elevation (`shadow-lg`), and badge spacing (`px-3 py-1 text-xs font-semibold shadow-sm`).
+
+### SCOPE
+Refine UI component styling in `apps/web/app/landintel/page.tsx` without changing core business logic or API contracts, and update logging documentation.
+
+### METHOD
+1. Examined `apps/web/app/landintel/page.tsx` and identified improvements for container elevation, focus states, and typography hierarchy.
+2. Updated container styling with `rounded-xl shadow-lg border border-gray-100`.
+3. Updated focus states on ULPIN input with `focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-sm`.
+4. Enhanced badge and button padding and font weight.
+
+### WHY
+Improves visual consistency and feedback for land details search per Relume UI specs without altering backend integration logic.
+
+### HOW
+Modified Tailwind utility class strings in `apps/web/app/landintel/page.tsx`.
+
+### EVIDENCE
+Reviewed JSX structure in `apps/web/app/landintel/page.tsx` and validated cleanliness via `git diff`.
+
+### LESSONS
+Incremental visual adjustments using standardized Tailwind utility classes provide clean UI enhancements without breaking existing component state or API handlers.
+
+---
+
 ## Template
 
 **Task ID:** (e.g., W1-XX or MYY)
@@ -39,42 +78,51 @@ This document captures the methodology, reasoning, and outcomes for significant 
 
 ---
 
-## Task Record: W1-08
+## Incident Log: MICRO [task:INFRA-10]
 
-**Task ID:** W1-08
-**Type:** Visual / Code
-**Date:** 2026-08-29
-**Agent:** Jules-Fork-A
+**Task ID:** INFRA-10
+**Type:** Config
+**Date:** 2024-05-24
+**Agent:** Qoder-CN
 
 ### SCOPE DECLARED
-- **Files/Directories:** `apps/web/app/landintel/page.tsx`, `docs/ACTIVITY_LOG.md`, `docs/AGENT_BOARD.md`, `docs/WAVE_QUEUE.md`, `METHOD_LOG.md`
-- **Domains/Network:** `localhost:3001`
-- **Tools/Commands:** git, npm, node
-- **Forbidden Operations:** edits to `apps/web/app/boq-pro/*`, `package.json`, `pnpm-lock.yaml`, `.next/**`, `git add .`, `git commit -a/-am`
+- **Files/Directories:** docs/WAVE_QUEUE.md, docs/AGENT_BOARD.md, METHOD_LOG.md, IDEAS_LOG.md
+- **Domains/Network:** N/A
+- **Tools/Commands:** git log, findstr
+- **Forbidden Operations:** N/A
 
 ### RESEARCH
-Investigated `apps/web/app/landintel/page.tsx` for visual hierarchy and styling alignment. Found opportunities to enhance input focus rings (`focus:ring-2 focus:ring-blue-500`), container elevation (`shadow-lg`), and badge spacing (`px-3 py-1 text-xs font-semibold shadow-sm`).
+N/A
 
 ### SCOPE
-Refine UI component styling in `apps/web/app/landintel/page.tsx` without changing core business logic or API contracts, and update logging documentation.
+Audit W1-11 and W1-20 status in WAVE_QUEUE.md, reconcile AGENT_BOARD.md with git-tracked evidence.
 
 ### METHOD
-1. Examined `apps/web/app/landintel/page.tsx` and identified improvements for container elevation, focus states, and typography hierarchy.
-2. Updated container styling with `rounded-xl shadow-lg border border-gray-100`.
-3. Updated focus states on ULPIN input with `focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-sm`.
-4. Enhanced badge and button padding and font weight.
+1.  Used `git log -S` to find commits changing W1-11 and W1-20 status to DONE in WAVE_QUEUE.md.
+2.  Examined the commit message and checked METHOD_LOG.md for corresponding task-tagged commits and method records.
+3.  Reverted status of W1-11 and W1-20 in WAVE_QUEUE.md to OPEN due to lack of evidence.
+4.  Audited AGENT_BOARD.md for inconsistencies (duplicate rows, un-evidenced DONE states).
+5.  Reverted status of W1-11, W1-20, W1-02, W1-03, W1-04 on the board to IN-PROGRESS due to lack of evidence.
+6.  Added a clarifying rule to AGENT_BOARD.md.
 
 ### WHY
-Improves visual consistency and feedback for land details search per Relume UI specs without altering backend integration logic.
+To enforce the rule that queue/board status changes must be evidenced by a task-tagged commit and a corresponding method record, preventing stale or incorrect status assertions.
 
 ### HOW
-Modified Tailwind utility class strings in `apps/web/app/landintel/page.tsx`.
+1.  Located commit 473a9e6 which set W1-11 and W1-20 to DONE.
+2.  Confirmed commit lacked specific task tags (e.g., [task:W1-11]) and no corresponding records existed in METHOD_LOG.md.
+3.  Updated WAVE_QUEUE.md and AGENT_BOARD.md to revert statuses.
+4.  Updated logs and board documentation.
 
 ### EVIDENCE
-Reviewed JSX structure in `apps/web/app/landintel/page.tsx` and validated cleanliness via `git diff`.
+- Commit `473a9e6` changed status without specific task tag.
+- METHOD_LOG.md contained no records for W1-11, W1-20, W1-02, W1-03, W1-04.
+- WAVE_QUEUE.md and AGENT_BOARD.md have been updated to reflect audited state.
 
 ### LESSONS
-Incremental visual adjustments using standardized Tailwind utility classes provide clean UI enhancements without breaking existing component state or API handlers.
+- Status audits are crucial for maintaining data integrity in distributed state systems like our queues and boards.
+- A strict evidence requirement (commit tag + log record) is necessary to prevent drift and false status.
+- The AGENT_BOARD should ideally be updated only by automated systems (conductor, fleet-status) based on verified queue state, rather than manually en masse.
 
 ---
 
