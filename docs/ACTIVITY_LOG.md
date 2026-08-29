@@ -1,4 +1,4 @@
-﻿# ðŸ¤– Ferrum OS - AI Agent Workflow & Coordination Guide
+# ðŸ¤– Ferrum OS - AI Agent Workflow & Coordination Guide
 
 ## AI Agent Coordination Protocol
 1. **Agent Identification:** All commits must include AI name: `git commit -m "feat: [AI: Name] description"`
@@ -268,3 +268,24 @@ cd C:\Users\user\ferrum_os
 **Next Steps:** Run visual sweep as needed during CI/CD or release checks.
 
 ---
+<<<<<<< HEAD
+<<<<<<< HEAD
+## 21:30 - MISSION 11: LandIntel fallback telemetry + LIVE/FALLBACK badge | **By:** Jules-B | **Status:** Complete | **Next Steps:** set PLOT_DATA_API_URL for live data
+
+## 2024-05-21: Mission 8 completed, Vitest suite added and stabilized using contract tests. (By: Qoder CN)
+## 2024-05-21: CI workflow updated to use Node 22 and let packageManager drive pnpm version. (By: Qoder CN)
+## 2024-05-22: feat: LandIntel telemetry + LIVE/FALLBACK counts (M11 reimplementation) (By: Qoder CN)
+## 2024-05-23: CI workflow updated to make test job advisory pending M15. (By: Qoder CN)
+=======
+>>>>>>> 44d8f50 (feat(scripts): add visual-sweep.mjs Playwright script)
+=======
+
+## 19:45 - LandIntel PLOT_DATA_API_URL & health badge counts
+**Action:** Implemented reading PLOT_DATA_API_URL via httpx (timeout=5) in services/landintel, updated /health JSON response to include live_count and fallback_count, and updated LandIntel UI badge to display counts.
+**By:** Jules-A
+**Status:** ✅ Complete
+**Files Modified:** services/landintel/main.py, services/landintel/app/main.py, services/landintel/app/api/ulpin.py, apps/web/app/landintel/page.tsx, docs/ACTIVITY_LOG.md
+**Next Steps:** Verify /landintel badge rendering live and fallback counts and open PR for review.
+
+---
+>>>>>>> 8b1403d (feat(landintel): track live and fallback counts in health check and UI badge)

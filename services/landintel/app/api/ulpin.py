@@ -11,9 +11,15 @@ class ULPINResponse(BaseModel):
     data: dict | None = None
     message: str
     mode: str = "fallback"
+    live_count: int = 0
+    fallback_count: int = 0
+
+live_count = 0
+fallback_count = 0
 
 @router.post("/ulpin/lookup", response_model=ULPINResponse)
 async def lookup_ulpin(request: ULPINRequest):
+    global live_count, fallback_count
     if not request.ulpin.isdigit() or len(request.ulpin) != 14:
         raise HTTPException(status_code=400, detail="ULPIN must be exactly 14 digits")
 
@@ -34,10 +40,21 @@ async def lookup_ulpin(request: ULPINRequest):
                     resp = await client.post(url, json={"ulpin": request.ulpin}, headers=headers)
                     if resp.status_code == 200:
                         body = resp.json()
+                        data = None
                         if isinstance(body, dict) and body.get("data"):
-                            return ULPINResponse(success=True, data=body.get("data"), message="Land data retrieved from plot-data API", mode="live")
-                        if isinstance(body, dict) and body.get("ulpin"):
-                            return ULPINResponse(success=True, data=body, message="Land data retrieved from plot-data API", mode="live")
+                            data = body.get("data")
+                        elif isinstance(body, dict) and body.get("ulpin"):
+                            data = body
+                        if data:
+                            live_count += 1
+                            return ULPINResponse(
+                                success=True,
+                                data=data,
+                                message="Land data retrieved from plot-data API",
+                                mode="live",
+                                live_count=live_count,
+                                fallback_count=fallback_count
+                            )
                         external_info = "Unexpected response shape from external API"
                     else:
                         external_info = f"External API returned status {resp.status_code}"
@@ -56,10 +73,21 @@ async def lookup_ulpin(request: ULPINRequest):
                         external_info = f"External API returned status {r.status}"
                     else:
                         body = json.loads(r.read())
+                        data = None
                         if isinstance(body, dict) and body.get("data"):
-                            return ULPINResponse(success=True, data=body.get("data"), message="Land data retrieved from plot-data API", mode="live")
-                        if isinstance(body, dict) and body.get("ulpin"):
-                            return ULPINResponse(success=True, data=body, message="Land data retrieved from plot-data API", mode="live")
+                            data = body.get("data")
+                        elif isinstance(body, dict) and body.get("ulpin"):
+                            data = body
+                        if data:
+                            live_count += 1
+                            return ULPINResponse(
+                                success=True,
+                                data=data,
+                                message="Land data retrieved from plot-data API",
+                                mode="live",
+                                live_count=live_count,
+                                fallback_count=fallback_count
+                            )
                         external_info = "Unexpected response shape from external API"
         except Exception as e:
             external_info = str(e)
@@ -83,4 +111,12 @@ async def lookup_ulpin(request: ULPINRequest):
     if external_info:
         message = f"{message} ({external_info})"
 
-    return ULPINResponse(success=True, data=mock_land_data, message=message, mode="fallback")
+    fallback_count += 1
+    return ULPINResponse(
+        success=True,
+        data=mock_land_data,
+        message=message,
+        mode="fallback",
+        live_count=live_count,
+        fallback_count=fallback_count
+    )

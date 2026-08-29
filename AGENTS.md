@@ -37,3 +37,12 @@ Health checks must use curl.exe -m 5 (5s max) to prevent hung agent loops.
 ## SESSION LIFECYCLE: a session ends when its PR lands; never continue in a session whose branch was merged or deleted; new mission = new session.
 
 ## HYGIENE RULES: NEVER commit __pycache__ or *.pyc. On push rejection: discard or stash dirt, pull --rebase, commit, push — maximum one loop, then report.
+## MULTI-AGENT ISOLATION (mandatory at 3+ agents)
+1. WRITER LIMIT: at most one agent writes the main working tree; all other concurrent missions run in worktrees or forks and land via PR.
+2. LANDING QUEUE: land one branch at a time; rebase onto origin/main before landing; after any landing, running agents rebase before pushing.
+3. SHARED FILES: docs/ACTIVITY_LOG.md is append-only; on conflict keep both entries.
+4. SERVERS: ports fixed 3001/8000/8001; only the agent that started a server may restart it.
+5. COMPLETIONS: one inline-completion extension enabled at a time.
+
+10. NON-INTERACTIVE GIT: every git command runs non-interactive; commits always with -m; pulls rely on pull.rebase or --rebase --no-edit; merges only --no-edit; rebase before every push; abort any editor or prompt with Ctrl+C.
+11. PROTECTED FILES: AGENTS.md, .github/workflows/** and .gitignore may only change via an explicitly human-approved docs commit. Mission agents must never edit them - propose changes in the activity log instead.

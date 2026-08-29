@@ -16,4 +16,9 @@ app.include_router(ulpin.router, prefix="/api/v1", tags=["land"])
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "service": "landintel"}
+    return {
+        "status": "ok",
+        "service": "landintel",
+        "live_count": ulpin.live_count,
+        "fallback_count": ulpin.fallback_count
+    }
