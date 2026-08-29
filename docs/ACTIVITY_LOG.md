@@ -1,4 +1,4 @@
-﻿# ðŸ¤– Ferrum OS - AI Agent Workflow & Coordination Guide
+# ðŸ¤– Ferrum OS - AI Agent Workflow & Coordination Guide
 
 ## AI Agent Coordination Protocol
 1. **Agent Identification:** All commits must include AI name: `git commit -m "feat: [AI: Name] description"`
@@ -259,3 +259,30 @@ cd C:\Users\user\ferrum_os
 **Next Steps:** Verify UI at /boq-pro and print preview; open PR for review.
 
 ---
+
+## 19:30 - MISSION 10: Visual sweep script (Playwright)
+**Action:** Created scripts/visual-sweep.mjs to capture 1280px screenshots for /, 6 product pages, /landintel, and /boq-pro; added "shots" npm script to root package.json; added docs/shots/ to .gitignore.
+**By:** Jules-B
+**Status:** ✅ Complete
+**Files Modified:** scripts/visual-sweep.mjs, package.json, .gitignore, docs/ACTIVITY_LOG.md
+**Next Steps:** Run visual sweep as needed during CI/CD or release checks.
+
+---
+## 21:30 - MISSION 11: LandIntel fallback telemetry + LIVE/FALLBACK badge | **By:** Jules-B | **Status:** Complete | **Next Steps:** set PLOT_DATA_API_URL for live data
+
+## 2024-05-21: Mission 8 completed, Vitest suite added and stabilized using contract tests. (By: Qoder CN)
+## 2024-05-21: CI workflow updated to use Node 22 and let packageManager drive pnpm version. (By: Qoder CN)
+## 2024-05-22: feat: LandIntel telemetry + LIVE/FALLBACK counts (M11 reimplementation) (By: Qoder CN)
+## 2024-05-23: CI workflow updated to make test job advisory pending M15. (By: Qoder CN)
+## 2024-05-23 - AGENT FACTORY v2: universal capability-based coordination | **By:** Qoder CN | Status: Complete | Files: AGENTS.md, docs/ROLES.md, docs/WORKFLOW.md, docs/AI_HANDOFF.md | Summary: replaced vendor-named roles with capability tiers (S+/S/A/B/C), universal onboarding questionnaire, model-rotation rule; guards are infrastructure. | Next: M17-M20 install the guard layer.
+## 2024-05-23 - WORKFLOW v2: job taxonomy, cost-routed waves, ideas log | **By:** Qoder CN | Status: Complete | Files: AGENTS.md, docs/ROLES.md, docs/WORKFLOW.md, docs/JOBS.md, docs/STANDARDS.md, docs/IDEAS_LOG.md, docs/AI_HANDOFF.md | Summary: introduced J01-J15 taxonomy, cost routing (FREE/LOW/MID/HIGH), WAVE protocol, IMMEDIATE CHECK, and append-only IDEAS log. | Next: M21+ execute waves using J-types.
+## 2024-05-23 - FLEET TRACKING + DISCUSSION CAPTURE: heartbeat, idle detection, ideas log, security pre-seed | **By:** Qoder CN | Status: Complete | Files: AGENTS.md, docs/AGENT_BOARD.md, scripts/fleet-status.mjs, package.json, docs/IDEAS_LOG.md, docs/SECURITY.md | Summary: added heartbeat rule (16) and discussion capture rule (17); created agent board, fleet status script, appended ideas (007-011), pre-seeded security plan. | Next: M24+ implement pull-based labeled queue.
+## 2024-05-23 - AGENT REGISTRY + WAVE QUEUE: identity ledger, positions, lifetimes, task queue | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: docs/AGENT_REGISTRY.md, AGENTS.md, docs/WORKFLOW.md, docs/WAVE_QUEUE.md, docs/IDEAS_LOG.md | Summary: created permanent agent registry (AGENT_REGISTRY.md), added registry rule (18), updated onboarding, created WAVE_QUEUE.md with WAVE-1 tasks, appended ideas (012-013). | Next: M25+ agents pull from WAVE_QUEUE.md.
+## 2024-05-23 - AUTOMATION POLICY v2.1: matrix, auto-merge, task tags | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: docs/WORKFLOW.md, AGENTS.md, docs/IDEAS_LOG.md | Summary: added automation matrix and auto-merge policy to WORKFLOW.md; added task-tag rule (19) to AGENTS.md; appended ideas (014-019). | Next: M26+ implement auto-merge queue and task-tag tracking.
+## 2024-05-23 - CONTINUOUS STANDARDS v2.2: radar, cadence, citations | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: AGENTS.md, docs/WORKFLOW.md, docs/JOBS.md, docs/STANDARDS_RADAR.md, docs/STANDARDS.md, docs/WAVE_QUEUE.md, docs/IDEAS_LOG.md | Summary: added standards cadence rule (20), J16 job, created STANDARDS_RADAR.md, updated STANDARDS.md, added sweep tasks to WAVE_QUEUE.md, appended ideas (020-022). | Next: M27+ execute first standards sweeps.
+## 2024-05-23 - UNIVERSAL PREPARATION v2.4: prepare+scope+log for all work | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: AGENTS.md, METHOD_LOG.md, docs/JOBS.md, docs/WORKFLOW.md, docs/IDEAS_LOG.md | Summary: added universal task structure rule (24), updated METHOD_LOG.md template, appended preparation/scope/method logging to all J-type DoDs, updated workflow lifecycle, appended ideas (026-028). | Next: M28+ all tasks follow new structure.
+## 2024-05-23 - DISPATCHER v2.5: experience-driven model routing | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: AGENTS.md, docs/JOBS.md, docs/DISPATCH.md, docs/ASSIGNMENT_LOG.md, docs/AGENT_REGISTRY.md, docs/IDEAS_LOG.md | Summary: added dispatch rule (25), mapped J-types to domains (D-UI, D-BE, etc.), created DISPATCH.md protocol, created ASSIGNMENT_LOG.md, added Dispatcher to registry, appended ideas (029-030). | Next: M29+ dispatcher assigns models to W1 tasks.
+## 2024-05-23 - PROPHECY v2.6: calibrated forecasting | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: AGENTS.md, docs/agents/PROPHET.md, docs/PROPHECY_LOG.md, docs/AGENT_REGISTRY.md, docs/DISPATCH.md, docs/IDEAS_LOG.md | Summary: added prophecy rule (26), created PROPHET role card, created PROPHECY_LOG with retro entries, added Prophet to registry, updated DISPATCH.md for prophecy input, appended ideas (031-032). | Next: M30+ Prophet to make first active prophecy.
+## 2024-05-23 - BATCH CONDUCTOR v2.7: gated release train | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: AGENTS.md, docs/WAVE_QUEUE.md, scripts/batch-conductor.mjs, .github/workflows/conductor.yml, docs/AGENT_REGISTRY.md, docs/IDEAS_LOG.md | Summary: added batch release rule (27), restructured WAVE_QUEUE into B1/B2/B3, created batch-conductor script, created conductor.yml workflow, added Conductor to registry, appended ideas (033-035). | Next: M31+ conductor to manage batch flow.
+## 2024-05-23 - DYNAMIC TASK FOREST v2.8: recursive batches, spawn protocol | **By:** Qoder CN [POS:WRITER-MAIN] | Status: Complete | Files: AGENTS.md, docs/WAVE_QUEUE.md, docs/DISPATCH.md, scripts/batch-conductor.mjs, docs/IDEAS_LOG.md | Summary: added subtask spawning rule (28), added parent column to queue, updated dispatch for lookahead/batch scoring, updated conductor for recursive DONE verification, appended ideas (036-039). | Next: M32+ implement subtask spawning and lookahead drafting.
+* 2026-08-29: [W1-08] Refined LandIntel page UI styling and updated activity log (By: Jules-Fork-A [POS:WRITER-FORK])

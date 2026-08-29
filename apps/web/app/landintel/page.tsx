@@ -1,6 +1,6 @@
-﻿"use client"
+"use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { SoilCard } from "../../components/sections/SoilCard"
 
 export default function LandIntelPage() {
@@ -10,6 +10,32 @@ export default function LandIntelPage() {
   const [error, setError] = useState("")
   const [infoMessage, setInfoMessage] = useState("")
   const [mode, setMode] = useState<"live" | "fallback">("fallback")
+  // State for telemetry counts
+  const [telemetry, setTelemetry] = useState({ live: 0, fallback: 0 })
+
+  // Poll the health endpoint for telemetry data
+  useEffect(() => {
+    const fetchTelemetry = async () => {
+      try {
+        const res = await fetch("http://localhost:8000/health") // Assuming same host/port
+        if (res.ok) {
+          const data = await res.json()
+          setTelemetry({
+            live: data.live_count || 0,
+            fallback: data.fallback_count || 0
+          })
+        }
+      } catch (err) {
+        console.error("Failed to fetch telemetry:", err)
+        // Optionally set an error state or just ignore to keep polling
+      }
+    }
+
+    fetchTelemetry() // Fetch immediately on mount
+    const interval = setInterval(fetchTelemetry, 5000) // Poll every 5 seconds
+
+    return () => clearInterval(interval) // Cleanup on unmount
+  }, []) // Empty dependency array means this effect runs once on mount
 
   const handleLookup = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -62,20 +88,21 @@ export default function LandIntelPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 p-8 font-sans">
-      <div className="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-md">
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <h1 className="text-2xl font-bold text-gray-800">️ LandIntel: ULPIN Lookup</h1>
-          <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${mode === "live" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
-            {mode === "live" ? "LIVE" : "FALLBACK"}
+      <div className="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+        <div className="flex items-center justify-between gap-3 mb-6">
+          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">🗺️ LandIntel: ULPIN Lookup</h1>
+          {/* Updated badge to show LIVE/FALLBACK counts */}
+          <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold shadow-sm transition-colors ${mode === "live" ? "bg-emerald-100 text-emerald-800 border border-emerald-200" : "bg-amber-100 text-amber-800 border border-amber-200"}`}>
+            {mode === "live" ? "LIVE" : "FALLBACK"} {telemetry.live} / {telemetry.fallback}
           </span>
         </div>
         <form onSubmit={handleLookup} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Enter 14-digit ULPIN</label>
-            <input type="text" maxLength={14} value={ulpin} onChange={(e) => setUlpin(e.target.value.replace(/\D/g, ""))} placeholder="e.g., 12345678901234" className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Enter 14-digit ULPIN</label>
+            <input type="text" maxLength={14} value={ulpin} onChange={(e) => setUlpin(e.target.value.replace(/\D/g, ""))} placeholder="e.g., 12345678901234" className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all shadow-sm" />
+            {error && <p className="text-red-500 text-sm mt-1 font-medium">{error}</p>}
           </div>
-          <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-400 transition">{loading ? "Fetching Land Data..." : "Lookup Land Details"}</button>
+          <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-2.5 px-4 rounded-lg hover:bg-blue-700 active:bg-blue-800 disabled:bg-gray-400 transition-all font-medium shadow-sm">{loading ? "Fetching Land Data..." : "Lookup Land Details"}</button>
         </form>
         {infoMessage && infoMessage.toLowerCase().includes('offline') && (
           <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
